@@ -1,0 +1,15 @@
+# Build configuration template for VODKA XFG v1 source (code v58; final release, no future updates).
+# Fill in your own LLVM-MinGW / DXC paths for x86_64-pc-windows-gnu.
+[build]
+target = "x86_64-pc-windows-gnu"
+# target-dir = "D:/VodkaBuild"
+
+[target.x86_64-pc-windows-gnu]
+# linker = "C:/path/to/llvm-mingw/bin/x86_64-w64-mingw32-clang.exe"
+# ar = "C:/path/to/llvm-mingw/bin/x86_64-w64-mingw32-ar.exe"
+rustflags = ["-C", "link-arg=-luuid"]
+
+[env]
+TRACY_CLIENT_SYS_CXXFLAGS = "-DTRACY_NO_CALLSTACK"
+# The replacement shaders are compiled by apps/larp/build.rs during the build.
+# DXC = "C:/path/to/dxc/bin/x64/dxc.exe"
